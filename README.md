@@ -23,7 +23,7 @@ A clean, creative goal tracker for turning everyday intentions into achievements
 | **Goal details**  | Read the complete goal, edit its fields, or delete it with confirmation.                     |
 | **Create & edit** | Set a title, description, category, start date, end date, and status.                        |
 
-The responsive UI uses sage-green tones, a simple sidebar, clear cards, and dedicated empty, loading, and error states. `/dashboard` is the default page.
+The responsive UI uses a plain sidebar, simple green buttons, summary cards, and clear empty, loading, and error messages. `/dashboard` is the default page.
 
 ## 🧰 Requirements
 
@@ -304,7 +304,7 @@ meghana-proj/
 
 All frontend files live directly in `client/src/app`; there are no `core`, `shared`, or `features` folders. Open a page's `.component.html` to change its markup and the matching `.component.ts` to change its behavior. The dashboard and goal list share `overview`; create and edit share `goal-form`.
 
-`app.routes.ts` maps URLs to pages, `goal.service.ts` contains the API calls, and `goal.model.ts` describes the goal fields. Tailwind and the visual styles stay in `client/src/styles.css`. Tests sit alongside the files they check.
+`app.routes.ts` maps URLs to pages, `goal.service.ts` contains the API calls, and `goal.model.ts` describes the goal fields. Tailwind is available, and the page styles stay in `client/src/styles.css`. The stylesheet is split into commented sections for layout, buttons, cards, forms, and small screens. Templates use plain class names such as `sidebar`, `button`, `goal-card`, and `panel`. Tests sit alongside the files they check.
 
 ### Understanding the backend
 

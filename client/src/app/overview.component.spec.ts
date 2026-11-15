@@ -50,6 +50,6 @@ describe('Overview', () => {
     api.list.mockReturnValue(of([]));
     const fixture = TestBed.createComponent(OverviewComponent);
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('A fresh start');
+    expect(fixture.nativeElement.textContent).toContain('No goals yet');
   });
 });

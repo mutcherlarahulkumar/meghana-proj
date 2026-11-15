@@ -1,17 +1,14 @@
-<a class="goal-card" [routerLink]="['/goals', goal.id]"
-  ><div class="flex items-center justify-between">
-    <span class="category">{{ goal.category }}</span><span class="card-arrow">↗</span>
-  </div>
+<a class="goal-card" [routerLink]="['/goals', goal.id]">
+  <p class="category">{{ goal.category }}</p>
   <h3>{{ goal.title }}</h3>
-  <p class="card-description">
-    {{ goal.description || 'Every meaningful change starts with a first step.' }}
-  </p>
-  <div class="card-meta">
+  <p class="card-description">{{ goal.description || 'No description added.' }}</p>
+  <div class="card-footer">
     <span
       class="status"
       [class.completed]="goal.status === 'completed'"
-      [class.progress-status]="goal.status === 'in_progress'"
-      ><i></i>{{ label(goal.status) }}</span
-    ><span>{{ goal.endDate | date: 'MMM d, y' }}</span>
-  </div></a
->
+      [class.in-progress]="goal.status === 'in_progress'"
+      >{{ label(goal.status) }}</span
+    >
+    <span>Due {{ goal.endDate | date: 'MMM d, y' }}</span>
+  </div>
+</a>
