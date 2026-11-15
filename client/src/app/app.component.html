@@ -1,10 +1,21 @@
 <div class="app">
   <aside class="sidebar">
     <a class="app-name" routerLink="/dashboard">Goal Tracker</a>
+    <p class="sidebar-label">MY WORKSPACE</p>
     <nav aria-label="Main navigation">
       <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
       <a routerLink="/goals" routerLinkActive="active">Goals</a>
     </nav>
+    <section class="sidebar-actions" aria-label="Quick actions">
+      <h2>Quick actions</h2>
+      <a class="button primary" routerLink="/goals/new">+ Add a goal</a>
+    </section>
+    <section class="sidebar-tip" aria-labelledby="tip-heading">
+      <span class="tip-icon" aria-hidden="true">✓</span>
+      <h2 id="tip-heading">Keep it achievable</h2>
+      <p>Pick one small step you can take today. A little progress still counts.</p>
+      <a routerLink="/goals">Review your goals</a>
+    </section>
   </aside>
   <div class="content">
     <header class="header">

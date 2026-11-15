@@ -62,7 +62,7 @@ select {
 }
 .app-name {
   display: block;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   font-size: 22px;
   font-weight: bold;
   text-decoration: none;
@@ -73,6 +73,48 @@ select {
   margin-bottom: 8px;
   border-radius: 4px;
   text-decoration: none;
+}
+/* Extra sidebar content */
+.sidebar-label {
+  color: #59655d;
+  font-size: 12px;
+  font-weight: bold;
+}
+.sidebar-actions {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+}
+.sidebar-actions h2,
+.sidebar-tip h2 {
+  font-size: 15px;
+}
+.sidebar-actions .button {
+  width: 100%;
+  font-size: 14px;
+}
+.sidebar-tip {
+  margin-top: 28px;
+  padding: 16px;
+  border: 1px solid #cddfd2;
+  border-radius: 6px;
+  background: #f0f6f2;
+}
+.tip-icon {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #dcebe1;
+  color: #214e37;
+  font-weight: bold;
+}
+.sidebar-tip p,
+.sidebar-tip a {
+  font-size: 14px;
+}
+.sidebar-tip p {
+  color: #59655d;
 }
 .active {
   background: #e6f0e9;
@@ -333,6 +375,20 @@ dd {
   }
   .app-name {
     margin-bottom: 12px;
+  }
+  .sidebar-label,
+  .sidebar-tip {
+    display: none;
+  }
+  .sidebar-actions {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+  .sidebar-actions h2 {
+    display: none;
+  }
+  .sidebar-actions .button {
+    width: auto;
   }
   .sidebar nav {
     display: flex;
