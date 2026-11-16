@@ -13,13 +13,31 @@
     >Goal title *<input formControlName="title" maxlength="120" placeholder="Enter a goal title"
   /></label>
   <label
-    >Description<textarea
+    >Description *<textarea
       formControlName="description"
       maxlength="5000"
+      aria-describedby="description-help"
+      [attr.aria-invalid]="
+        form.controls.description.invalid && (submitted || form.controls.description.touched)
+      "
       rows="4"
       placeholder="Describe your goal"
     ></textarea>
   </label>
+  <p class="field-help" id="description-help">
+    Maximum 5000 characters. {{ form.controls.description.value.length }} / 5000 characters used.
+  </p>
+  @if (form.controls.description.touched || submitted) {
+    @if (
+      form.controls.description.hasError('required') ||
+      form.controls.description.hasError('pattern')
+    ) {
+      <p class="field-error" role="alert">Enter a description.</p>
+    }
+    @if (form.controls.description.hasError('maxlength')) {
+      <p class="field-error" role="alert">Description must not exceed 5000 characters.</p>
+    }
+  }
   <label
     >Category *<input
       formControlName="category"
@@ -50,7 +68,8 @@
   >
   @if (submitted && form.invalid) {
     <p class="error" role="alert">
-      Enter a title, category, and valid dates. The end date must be on or after the start date.
+      All fields are required. Check the description limit and make sure the end date is on or after
+      the start date.
     </p>
   }
   <div class="actions">

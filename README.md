@@ -210,7 +210,7 @@ The health endpoint checks only the Express process; **`/api/goals` also checks 
 
 ### 8. Confirm the complete flow
 
-1. Open <http://localhost:4200>, click **Add goal**, and enter a title, category, start date, end date, and status.
+1. Open <http://localhost:4200>, click **Add goal**, and enter a title, description, category, start date, end date, and status.
 2. Save the goal. Its detail page should open.
 3. In your **Momentum App** Workbench connection, run:
 
@@ -338,6 +338,10 @@ Example create/update body:
 
 - Status values: `pending`, `in_progress`, `completed`.
 - Dashboard pending count includes every goal that is not completed.
+- All goal fields, including description, are required. Empty or whitespace-only fields cannot be saved.
+- Description allows up to **5000 characters**; the form displays the limit and a live character count.
+- Missing fields show an **“Enter all fields”** popup before any save request.
+- Successful create/update and delete requests show confirmation popups before navigation. Failed requests do not show success messages.
 - Dates use `YYYY-MM-DD`; the end date cannot precede the start date.
 - Category accepts free text and offers suggestions.
 - Goal responses use `{ "data": ... }`; errors use `{ "error": { "message": "..." } }`.

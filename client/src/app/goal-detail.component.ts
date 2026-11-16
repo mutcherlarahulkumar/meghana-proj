@@ -28,9 +28,13 @@ export class GoalDetailComponent implements OnInit {
     });
   }
   remove() {
+    if (!this.goal || this.busy) return;
     this.busy = true;
     this.api.delete(String(this.goal!.id)).subscribe({
-      next: () => this.router.navigate(['/goals']),
+      next: () => {
+        window.alert('Your goal has been successfully deleted');
+        void this.router.navigate(['/goals']);
+      },
       error: () => {
         this.busy = false;
         this.confirming = false;

@@ -362,6 +362,17 @@ dd {
   padding: 20px 0;
 }
 
+/* Description limit and validation messages */
+.field-help {
+  margin-top: -8px;
+  color: #59655d;
+  font-size: 14px;
+}
+.field-error {
+  color: #8b2525;
+  font-size: 14px;
+}
+
 /* Small screens: stack the layout into one column. */
 @media (max-width: 800px) {
   .app {

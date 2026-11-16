@@ -10,7 +10,7 @@ const date = z
 const goalSchema = z
   .object({
     title: z.string().trim().min(1).max(120),
-    description: z.string().trim().max(5000).default(''),
+    description: z.string().trim().min(1).max(5000),
     category: z.string().trim().min(1).max(60),
     startDate: date,
     endDate: date,

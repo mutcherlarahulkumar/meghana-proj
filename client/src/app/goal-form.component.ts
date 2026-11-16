@@ -21,11 +21,14 @@ export class GoalFormComponent implements OnInit {
   form = this.fb.nonNullable.group(
     {
       title: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(120)]],
-      description: ['', Validators.maxLength(5000)],
+      description: [
+        '',
+        [Validators.required, Validators.pattern(/\S/), Validators.maxLength(5000)],
+      ],
       category: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(60)]],
       startDate: ['', Validators.required],
       endDate: ['', Validators.required],
-      status: ['pending'],
+      status: ['pending', Validators.required],
     },
     {
       validators: (control) => {
@@ -51,12 +54,29 @@ export class GoalFormComponent implements OnInit {
   }
   save() {
     this.submitted = true;
-    if (this.form.invalid || this.busy || this.loading) return;
+    if (this.busy || this.loading || this.form.disabled) return;
+    this.form.markAllAsTouched();
+    const goal = this.form.getRawValue() as GoalInput;
+    if (Object.values(goal).some((value) => !value.trim())) {
+      window.alert('Enter all fields');
+      return;
+    }
+    if (this.form.invalid) {
+      const message = this.form.controls.description.hasError('maxlength')
+        ? 'Description must not exceed 5000 characters.'
+        : this.form.hasError('dateOrder')
+          ? 'End date must be on or after start date.'
+          : 'Please check the goal details.';
+      window.alert(message);
+      return;
+    }
     this.busy = true;
     this.error = '';
-    const goal = this.form.getRawValue() as GoalInput;
     (this.id ? this.api.update(this.id, goal) : this.api.create(goal)).subscribe({
-      next: (g) => this.router.navigate(['/goals', g.id]),
+      next: (g) => {
+        window.alert('Your goal has been successfully saved');
+        void this.router.navigate(['/goals', g.id]);
+      },
       error: () => {
         this.busy = false;
         this.error = 'Could not save your goal. Check your details and try again.';

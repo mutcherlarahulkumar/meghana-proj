@@ -73,3 +73,30 @@ test('does not expose database details', async () => {
   expect(JSON.stringify(r.body)).not.toContain('secret');
   jest.restoreAllMocks();
 });
+
+test.each(['title', 'description', 'category', 'startDate', 'endDate', 'status'])(
+  'rejects missing %s on create and update',
+  async (field) => {
+    const body = { ...goal };
+    delete body[field];
+    expect((await request(app).post('/api/goals').send(body)).status).toBe(400);
+    expect((await request(app).put('/api/goals/1').send(body)).status).toBe(400);
+    expect(repo.create).not.toHaveBeenCalled();
+    expect(repo.update).not.toHaveBeenCalled();
+  },
+);
+test.each(['', '   ', 'a'.repeat(5001)])('rejects invalid description %#', async (description) => {
+  expect(
+    (
+      await request(app)
+        .post('/api/goals')
+        .send({ ...goal, description })
+    ).status,
+  ).toBe(400);
+  expect(repo.create).not.toHaveBeenCalled();
+});
+test('accepts a description of exactly 5000 characters', async () => {
+  const body = { ...goal, description: 'a'.repeat(5000) };
+  expect((await request(app).post('/api/goals').send(body)).status).toBe(201);
+  expect(repo.create).toHaveBeenCalledWith(body);
+});
